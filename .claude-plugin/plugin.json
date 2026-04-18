@@ -1,0 +1,26 @@
+{
+  "name": "tdd-guard",
+  "version": "1.0.0",
+  "description": "TDDガード - テストを作成してからコードをブロックするPreToolUse Hook",
+  "skills": [
+    {
+      "name": "tdd-guard",
+      "source": "../SKILL.md"
+    }
+  ],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c \"import sys,os,json;d=json.loads(sys.stdin.read());ti=d.get('tool_input',{});fp=ti.get('file_path','');ext=fp.rsplit('.',1)[-1] if '.' in fp else '';skip=ext not in ['ts','js','py','tsx','jsx'] or any(x in fp for x in ['test.','spec.','.test','.spec','_test.','test_']);base=fp.rsplit('.',1)[0] if '.' in fp else fp;tf=base+'.test.'+ext;sf=base+'.spec.'+ext;sys.exit(0 if skip or os.path.exists(tf) or os.path.exists(sf) else 2)\"",
+            "timeout": 10,
+            "statusMessage": "🧪 tdd-guard: テストファイルを確認中..."
+          }
+        ]
+      }
+    ]
+  }
+}
